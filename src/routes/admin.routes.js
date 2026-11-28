@@ -10,6 +10,7 @@ import { getAllNoticias, getNoticiaById, createNoticia, updateNoticia, deleteNot
 import { getUsuarios, createUsuario, updateUsuario, updateUsuarioActivo, deleteUsuario } from "../controllers/crud_usuarios.controller.js";
 import { buscarNoticiasElastic } from "../services/elasticService.js";
 import { createReporteSoporte, getMisReportes, getMensajesPorReporte, enviarMensajeChat, getReportesAdmin, cambiarEstadoReporte } from "../controllers/soporte.controller.js";
+import { chunkMulter, generarUrlPreasignada, recibirBloqueMultipart } from '../controllers/uploads.controller.js';
 
 const router = Router();
 
@@ -58,5 +59,8 @@ router.get('/noticias/buscar/search', async (req, res) => {
   }
 });
 
+// Subida fragmentada con URL preasignada
+router.post('/uploads/presign', generarUrlPreasignada);
+router.post('/uploads/chunk/:uploadId', chunkMulter, recibirBloqueMultipart);
 
 export default router;

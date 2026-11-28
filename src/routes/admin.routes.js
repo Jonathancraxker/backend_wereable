@@ -38,11 +38,11 @@ router.delete('/noticias/delete/:id', deleteNoticia);
 
 // Soporte / Chat
 router.post('/soporte', createReporteSoporte);
-router.get('/mis-reportes/:usuario_id', getMisReportes);
-router.get('/admin/todos', getReportesAdmin);
-router.get('/:reporte_id/mensajes', getMensajesPorReporte);
-router.post('/:reporte_id/mensajes', enviarMensajeChat);
-router.patch('/:reporte_id/estado', cambiarEstadoReporte);
+router.get('/soporte/mis-reportes/:usuario_id', getMisReportes);
+router.get('/soporte/admin/todos', getReportesAdmin);
+router.get('/soporte/:reporte_id/mensajes', getMensajesPorReporte);
+router.post('/soporte/:reporte_id/mensajes', enviarMensajeChat);
+router.patch('/soporte/:reporte_id/estado', cambiarEstadoReporte);
 
 // Endpoint para el autocompletado en el Header
 router.get('/noticias/buscar/search', async (req, res) => {

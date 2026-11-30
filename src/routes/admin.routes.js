@@ -32,6 +32,34 @@ router.delete('/usuarios/:id', deleteUsuario);
 
 // Noticias
 router.get('/noticias', getAllNoticias);
+// GET /api/noticias/proxy-imagen?url=...
+router.get('/proxy-imagen', async (req, res) => {
+  const { url } = req.query;
+  if (!url || !url.startsWith('http')) {
+    return res.status(400).send('URL inválida');
+  }
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      },
+    });
+
+    if (!response.ok) {
+      return res.status(response.status).send('No se pudo obtener la imagen');
+    }
+
+    const contentType = response.headers.get('content-type') || 'image/jpeg';
+    const buffer = Buffer.from(await response.arrayBuffer());
+
+    res.set('Content-Type', contentType);
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.send(buffer);
+  } catch (error) {
+    res.status(502).send('Error al cargar imagen externa');
+  }
+});
 router.get('/noticias/:id', getNoticiaById);
 router.post('/noticias/crear', authToken, createNoticia);
 router.put('/noticias/update/:id', updateNoticia);

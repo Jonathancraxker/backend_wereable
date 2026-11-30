@@ -1,6 +1,6 @@
 import { elasticClient } from '../config/elastic.js';
 
-const INDEX_NAME = 'noticias';
+const INDEX_NAME = 'noticias_doriga'; // Nombre del índice en Elasticsearch
 
 // Función para indexar una noticia
 export const indexarNoticia = async (noticia) => {

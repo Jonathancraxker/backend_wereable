@@ -45,3 +45,16 @@ export const buscarNoticiasElastic = async (query) => {
     return [];
   }
 };
+
+// Función para eliminar una noticia de Elasticsearch
+export const eliminarNoticiaElastic = async (id) => {
+  try {
+    await elasticClient.delete({
+      index: INDEX_NAME,
+      id: id.toString()
+    });
+    await elasticClient.indices.refresh({ index: INDEX_NAME });
+  } catch (error) {
+    console.error('Error al eliminar noticia de Elasticsearch:', error);
+  }
+};

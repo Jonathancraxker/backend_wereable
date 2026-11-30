@@ -1,5 +1,5 @@
 import { pool } from '../config/db.js';
-import { indexarNoticia } from '../services/elasticService.js';
+import { indexarNoticia, eliminarNoticiaElastic } from '../services/elasticService.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -135,13 +135,14 @@ export const updateNoticia = async (req, res) => {
     }
 };
 
-// Eliminar una noticia
+// Eliminar una noticia al eliminarla de la base de datos y de Elasticsearch
 export const deleteNoticia = async (req, res) => {
     const { id } = req.params;
     try {
         const [result] = await pool.query('DELETE FROM noticias WHERE id = ?', [id]);
         if (result.affectedRows === 0) return res.status(404).json({ message: 'Noticia no encontrada' });
         res.json({ message: 'Noticia eliminada correctamente' });
+        await eliminarNoticiaElastic(id);
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Error al eliminar la noticia' });

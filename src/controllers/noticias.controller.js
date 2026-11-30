@@ -1,5 +1,5 @@
 import { pool } from '../config/db.js';
-import { indexarNoticia } from '../services/elasticService.js';
+// import { indexarNoticia } from '../services/elasticService.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -83,7 +83,7 @@ export const createNoticia = async (req, res) => {
             imagen: imagenFinal,
             autor_id
         };
-        await indexarNoticia(nuevaNoticia);
+        // await indexarNoticia(nuevaNoticia);
         res.status(201).json({ message: 'Noticia creada correctamente', id: result.insertId });
     } catch (error) {
         console.error(error);
@@ -126,7 +126,7 @@ export const updateNoticia = async (req, res) => {
             destacada,
             imagen: imagenFinal
         };
-        await indexarNoticia(noticiaActualizada);
+        // await indexarNoticia(noticiaActualizada);
         if (result.affectedRows === 0) return res.status(404).json({ message: 'Noticia no encontrada' });
         res.json({ message: 'Noticia actualizada correctamente' });
     } catch (error) {

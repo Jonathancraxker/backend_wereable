@@ -5,21 +5,32 @@ import path from 'path';
 
 export const getAllNoticias = async (req, res) => {
     try {
-        // 1. Recibir parámetros de la petición o poner valores por defecto
-        const limit = parseInt(req.query.limit) || 10; // Traerá 10 por defecto
-        const page = parseInt(req.query.page) || 1;    // Empezará en la página 1 por defecto
-        
-        // 2. Calcular desde dónde empieza a cortar (el OFFSET)
-        const offset = (page - 1) * limit;
+        const tienePaginacion = req.query.limit !== undefined || req.query.page !== undefined;
 
+        if (tienePaginacion) {
+            const limit = parseInt(req.query.limit) || 10;
+            const page = parseInt(req.query.page) || 1;
+            const offset = (page - 1) * limit;
+
+            const [rows] = await pool.query(`
+                SELECT n.*, u.nombre AS nombre_autor 
+                FROM noticias n 
+                LEFT JOIN usuarios u ON n.autor_id = u.id 
+                ORDER BY n.id DESC
+                LIMIT ? OFFSET ?
+            `, [limit, offset]);
+
+            return res.json(rows);
+        }
+
+        // Sin parámetros: devuelve todas las noticias para feed general, categorías, CRUD y app móvil
         const [rows] = await pool.query(`
             SELECT n.*, u.nombre AS nombre_autor 
             FROM noticias n 
             LEFT JOIN usuarios u ON n.autor_id = u.id 
             ORDER BY n.id DESC
-            LIMIT ? OFFSET ?
-        `, [limit, offset]);
-        
+        `);
+
         res.json(rows);
     } catch (error) {
         console.error(error);

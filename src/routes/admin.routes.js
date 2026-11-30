@@ -6,7 +6,7 @@ import { loginSchema, registroSchema } from "../schemas/usuarios.schemas.js";
 import { authToken } from "../middlewares/validarToken.js"; 
 import { updateUserByPin } from "../models/profile.model.js"; 
 import { updatePinSchema } from "../schemas/usuarios.schemas.js";
-import { getAllNoticias, getNoticiaById, createNoticia, updateNoticia, deleteNoticia } from "../controllers/noticias.controller.js";
+import { getAllNoticias, getNoticiaById, createNoticia, updateNoticia, deleteNoticia, sincronizarNoticiasElastic } from "../controllers/noticias.controller.js";
 import { getUsuarios, createUsuario, updateUsuario, updateUsuarioActivo, deleteUsuario } from "../controllers/crud_usuarios.controller.js";
 import { buscarNoticiasElastic } from "../services/elasticService.js";
 import { createReporteSoporte, getMisReportes, getMensajesPorReporte, enviarMensajeChat, getReportesAdmin, cambiarEstadoReporte } from "../controllers/soporte.controller.js";
@@ -36,6 +36,8 @@ router.get('/noticias/:id', getNoticiaById);
 router.post('/noticias/crear', authToken, createNoticia);
 router.put('/noticias/update/:id', updateNoticia);
 router.delete('/noticias/delete/:id', deleteNoticia);
+// Sincronización con Elasticsearch
+router.post('/noticias/sincronizar-elastic', sincronizarNoticiasElastic);
 
 // Soporte / Chat
 router.post('/soporte', createReporteSoporte);
